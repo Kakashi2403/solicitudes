@@ -1,3 +1,25 @@
+# Respuestas a las preguntas de liderazgo técnico (sección 9)
+•
+¿Como planificarías la migración completa del sistema legado en etapas graduales?
+•Planificaría la migración con un enfoque incremental, priorizando la continuidad operativa y la reducción del riesgo. Primero realizaría un levantamiento funcional y técnico del sistema actual para identificar módulos, dependencias, reglas de negocio, integraciones, puntos críticos y deuda técnica. Con base en eso, dividiría la migración en fases pequeñas y controladas, empezando por componentes de menor acoplamiento y mayor valor para el negocio.
+
+Luego definiría una estrategia tipo Strangler Fig, donde el sistema nuevo va reemplazando gradualmente funcionalidades del legado sin hacer un “big bang”. En cada etapa establecería objetivos claros: migrar un módulo, exponerlo como API moderna, validar resultados con usuarios clave y medir estabilidad antes de pasar al siguiente. También incluiría pruebas unitarias, de integración y validación funcional en cada entrega, además de un plan de rollback por si alguna salida a producción falla.
+
+Finalmente, documentaría supuestos, riesgos, decisiones técnicas y criterios de aceptación por fase. Así la migración avanza de forma ordenada, con visibilidad para negocio y con menor impacto sobre la operación.
+
+¿Qué estrategia usarías si el sistema legado debe operar en paralelo durante la transición?
+•Si el sistema legado debe seguir funcionando durante la transición, usaría una estrategia de convivencia controlada entre ambos sistemas. La idea es que ciertas funcionalidades sigan operando en el legado mientras otras ya se atienden desde la nueva plataforma. Para lograrlo, definiría claramente qué módulos quedan en cada sistema y controlaría el enrutamiento por funcionalidad, usuario o proceso de negocio.
+
+En este escenario implementaría mecanismos de sincronización de datos o integración temporal para evitar inconsistencias, por ejemplo mediante APIs, colas o procesos programados, dependiendo del nivel de criticidad. También establecería reglas de “fuente de verdad” para cada entidad, de modo que en cada etapa esté claro cuál sistema manda sobre los datos. Esto es clave para evitar duplicados, conflictos y errores operativos.
+
+Adicionalmente, mantendría monitoreo, trazabilidad y métricas comparativas entre ambos entornos. Antes de apagar el legado, haría una fase de estabilización con pruebas end-to-end, revisión de datos y acompañamiento a usuarios. El objetivo es que la operación en paralelo no sea indefinida, sino una transición temporal, medible y segura.
+
+¿Como organizarías a un equipo de 3 desarrolladores para este módulo? (roles, code reviews, ramas Git)
+Organizaría al equipo asignando responsabilidades claras pero manteniendo colaboración continua. Como Lead, yo asumiría la definición técnica del módulo, lineamientos de arquitectura, estándares de calidad, revisión de decisiones críticas y acompañamiento al equipo. El segundo desarrollador podría enfocarse principalmente en backend y reglas de negocio, incluyendo casos de uso, persistencia, validaciones e integración con la API externa. El tercer desarrollador podría centrarse en API, pruebas, documentación técnica y soporte a integración, ayudando también en refactorización y cobertura de testing.
+
+Trabajaría con una estrategia de ramas basada en main, develop y ramas feature/ por tarea. Ningún cambio entraría directo a main; todo pasaría por Pull Request hacia develop y luego por promoción controlada. Las ramas tendrían nombres descriptivos como feature/importacion-personajes, feature/auth-jwt o fix/manejo-429-api.
+
+En cuanto a code reviews, aplicaría revisión obligatoria por al menos un compañero antes de fusionar cambios. Para cambios sensibles de arquitectura o seguridad, la revisión final la haría yo como Lead. Definiría checklist de revisión: cumplimiento de arquitectura, legibilidad, manejo de errores, pruebas, seguridad, naming y ausencia de código hardcodeado. Además, haría sesiones cortas de seguimiento técnico para desbloquear al equipo y asegurar que todos avancen alineados con el diseño del módulo.
 # Ejecucion de script de base de datos
 CREATE DATABASE IntergalaxyDB;
 GO
