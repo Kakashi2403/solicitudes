@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/0.Core/">
+    <Project Path="Solucion.Core/Solucion.Core.csproj" />
+  </Folder>
+  <Folder Name="/1.Application/">
+    <Project Path="Solicitudes.Application/Solicitudes.Application.csproj" />
+  </Folder>
+  <Folder Name="/2.Infrastructure/">
+    <Project Path="Solicitudes.Infrastructure/Solicitudes.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/3.Api/">
+    <Project Path="Solicitudes/Solicitudes.csproj" />
+  </Folder>
+</Solution>
