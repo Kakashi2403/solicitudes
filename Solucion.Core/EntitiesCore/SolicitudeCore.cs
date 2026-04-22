@@ -11,18 +11,20 @@ public partial class SolicitudeCore
     [Key]
     public int Id { get; set; }
 
-    public int UserId { get; set; }
+    public string? IdExterno { get; set; }
 
-    [StringLength(150)]
-    public string Title { get; set; } = null!;
+    public int PersonajeId { get; set; }
 
-    [StringLength(150)]
-    public string Description { get; set; } = null!;
+    public string Solicitante { get; set; } = null!;
 
-    public bool IsActive { get; set; } = true;
+    public string Evento { get; set; } = null!;
 
-    public DateTime CreatedAt { get; set; }
+    public DateTime FechaEvento { get; set; }
 
-    public DateTime? UpdatedAt { get; set; }
+    public int Estado { get; set; }
+
+    public DateTime FechaCreacion { get; set; }
+
+    public DateTime? FechaActualizacion { get; set; }
     public virtual PersonajeCore PersonajeCore { get; set; } = null!;
 }
