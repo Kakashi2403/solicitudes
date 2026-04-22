@@ -56,6 +56,8 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IAuthRepositoryAdapter, AuthRepositoryAdapter>();
 builder.Services.AddScoped<ICharactersAdapter, CharactersAdapter>();
 builder.Services.AddScoped<ICharactersService, CharactersService>();
+builder.Services.AddScoped<ISolicitudAdapter, SolicitudAdapter>();
+builder.Services.AddScoped<ISolicitudService, SolicitudService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
